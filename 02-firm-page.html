@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cope Law Offices — Glade</title>
+<style>
+  :root {
+    --bg: #fafaff;
+    --card: #ffffff;
+    --border: #e9e8f2;
+    --text: #1a1433;
+    --muted: #6b6785;
+    --accent-start: #d66aff;
+    --accent-end: #8a6bff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .glade-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .glade-logo {
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+  }
+  .glade-nav a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1433 0%, #4c1d95 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .firm-identity { display: flex; gap: 20px; align-items: center; }
+  .firm-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    background: #fff;
+    color: #4c1d95;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .firm-name { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+  .firm-meta { font-size: 13px; opacity: 0.85; }
+  .verified-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.15);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .rank-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 18px 24px;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 200px;
+  }
+  .rank-badge .rank-num {
+    font-size: 44px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fda4ff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .rank-badge .rank-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; opacity: 0.85; }
+  .rank-badge .rank-context { font-size: 12px; margin-top: 6px; opacity: 0.7; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card h2 .edit {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    background: #f4f2fc;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat {
+    padding: 12px;
+    background: #faf8ff;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat .n { font-size: 22px; font-weight: 700; color: #4c1d95; }
+  .stat .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin-top: 2px; }
+
+  .chapter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .chapter-chip {
+    background: #f4f2fc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .chapter-chip b { color: #4c1d95; }
+
+  .attorney-list { display: flex; flex-direction: column; gap: 10px; }
+  .attorney-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: center;
+  }
+  .attorney-item img, .attorney-item .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4c1d95;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .attorney-item .info { flex: 1; }
+  .attorney-item .name { font-weight: 600; font-size: 14px; }
+  .attorney-item .bio { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .attorney-item .cases { font-size: 13px; color: #4c1d95; font-weight: 600; }
+
+  /* Booking widget styled like Glade's */
+  .booking-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .booking-card .glade-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .booking-card h3 { font-size: 18px; margin: 0 0 4px; }
+  .chips { display: flex; gap: 8px; margin: 10px 0; }
+  .chip {
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .booking-desc { font-size: 13px; color: var(--muted); margin: 8px 0 14px; }
+  .mini-cal { border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; }
+  .mini-cal .month { font-weight: 600; margin-bottom: 8px; }
+  .mini-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .mini-cal-grid .hd { color: var(--muted); font-size: 10px; }
+  .mini-cal-grid .day { padding: 6px 0; border-radius: 6px; color: var(--muted); }
+  .mini-cal-grid .day.available { color: var(--text); border: 1px solid transparent; }
+  .mini-cal-grid .day.selected { background: #1a4759; color: #fff; font-weight: 600; }
+  .slot-row { display: flex; gap: 8px; margin-top: 12px; }
+  .slot {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .routed-via {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    padding: 6px;
+    background: #faf8ff;
+    border-radius: 6px;
+  }
+  .routed-via b { color: #8a6bff; }
+
+  /* Non-customer fallback form */
+  .contact-fallback {
+    background: #f4f2fc;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .contact-fallback input, .contact-fallback textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 6px;
+    font-family: inherit;
+  }
+  .contact-fallback textarea { min-height: 60px; resize: vertical; }
+
+  .compare-card .twopill { display: flex; gap: 8px; background: #f4f2fc; border-radius: 8px; padding: 4px; margin-bottom: 10px; font-size: 12px; }
+  .twopill .tp { flex: 1; padding: 6px; text-align: center; border-radius: 6px; cursor: pointer; color: var(--muted); }
+  .twopill .tp.active { background: #fff; color: var(--text); font-weight: 600; }
+
+  .embed-box {
+    background: #1a1433;
+    color: #d4b4ff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  .share-btns { display: flex; gap: 6px; margin-top: 10px; }
+  .share-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .links-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .link-chip {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .bio-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .trend-chart svg { width: 100%; height: 140px; }
+  .award-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: 10px;
+    font-size: 12px;
+    color: #78350f;
+    margin-top: 8px;
+  }
+  .award-badge .medal { font-size: 22px; }
+
+  .footer-cta {
+    background: linear-gradient(135deg, #f4f2fc 0%, #fef4fb 100%);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .footer-cta h3 { margin: 0 0 6px; }
+  .footer-cta p { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+  .annotation {
+    background: #fff3cd;
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #78350f;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="glade-nav">
+  <span class="glade-logo">glade</span>
+  <div>
+    <a href="#">Leaderboard</a>
+    <a href="#">About</a>
+    <a href="#">For firms</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="firm-identity">
+      <div class="firm-logo">C</div>
+      <div>
+        <div class="firm-name">Cope Law Offices, LLC <span class="verified-badge">✓ Verified firm</span></div>
+        <div class="firm-meta">Bankruptcy &amp; Debt Relief · Columbus, OH &amp; Cincinnati, OH · Est. 2009</div>
+        <div class="firm-meta" style="margin-top: 6px;">Hundreds of Chapter 7 &amp; Chapter 13 cases handled since 2009</div>
+      </div>
+    </div>
+    <div class="rank-badge">
+      <div class="rank-num">#4</div>
+      <div class="rank-label">Top Ohio Filer</div>
+      <div class="rank-context">Ch 13 · Individuals · April 2026</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT COL -->
+    <div>
+
+      <!-- About -->
+      <div class="card">
+        <h2>About Cope Law Offices <span class="edit">firm-edited</span></h2>
+        <p class="bio-text">Overwhelmed by debt? You're not alone, and help is available. At Cope Law Offices, LLC, we've guided hundreds of Ohio families through Chapter 7 and Chapter 13 bankruptcy with one-on-one service, experienced counsel, and no judgment. Book a free consultation today to take the first step toward financial freedom.</p>
+        <div class="links-row" style="margin-top: 14px;">
+          <a href="#" class="link-chip">🌐 copelawoh.com</a>
+          <a href="#" class="link-chip">📍 Columbus, OH</a>
+          <a href="#" class="link-chip">📍 Cincinnati, OH</a>
+          <a href="#" class="link-chip">💼 LinkedIn</a>
+          <a href="#" class="link-chip">⭐ 4.9 Google Reviews</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="card">
+        <h2>Filing stats <span class="edit">auto-updated daily</span></h2>
+        <div class="stat-row">
+          <div class="stat"><div class="n">15</div><div class="l">MTD cases</div></div>
+          <div class="stat"><div class="n">127</div><div class="l">YTD cases</div></div>
+          <div class="stat"><div class="n">340</div><div class="l">All-time</div></div>
+          <div class="stat"><div class="n">4.3%</div><div class="l">District share</div></div>
+        </div>
+        <div style="margin-top: 14px; font-size: 12px; color: var(--muted);">Chapter breakdown (YTD):</div>
+        <div class="chapter-row">
+          <span class="chapter-chip"><b>Ch 13:</b> 98 cases (77%)</span>
+          <span class="chapter-chip"><b>Ch 7:</b> 26 cases (20%)</span>
+          <span class="chapter-chip"><b>Sub V:</b> 3 cases (3%)</span>
+        </div>
+
+        <div class="trend-chart" style="margin-top: 20px;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Case volume — trailing 12 months</div>
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#d66aff" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#d66aff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M 0 110 L 33 100 L 66 115 L 100 92 L 133 80 L 166 70 L 200 75 L 233 60 L 266 55 L 300 45 L 333 40 L 366 35 L 400 30 L 400 140 L 0 140 Z" fill="url(#g1)"/>
+            <path d="M 0 110 L 33 100 L 66 115 L 100 92 L 133 80 L 166 70 L 200 75 L 233 60 L 266 55 L 300 45 L 333 40 L 366 35 L 400 30" fill="none" stroke="#8a6bff" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Attorneys -->
+      <div class="card">
+        <h2>Our attorneys <span class="edit">firm-managed</span></h2>
+        <div class="attorney-list">
+          <div class="attorney-item">
+            <div class="avatar">RC</div>
+            <div class="info">
+              <div class="name">Russ B. Cope <span style="font-size:11px;color:#8a6bff;font-weight:500;">✓ Verified</span></div>
+              <div class="bio">Managing Partner · Chapter 7 &amp; 13 specialist · 15 yrs</div>
+            </div>
+            <div class="cases">82 cases YTD</div>
+          </div>
+          <div class="attorney-item">
+            <div class="avatar">JC</div>
+            <div class="info">
+              <div class="name">Jenna M. Carter</div>
+              <div class="bio">Associate Attorney · Consumer bankruptcy · 6 yrs</div>
+            </div>
+            <div class="cases">45 cases YTD</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year-end awards -->
+      <div class="card">
+        <h2>Awards &amp; recognition</h2>
+        <div class="award-badge">
+          <span class="medal">🏅</span>
+          <div><b>2025 Top 10 Chapter 13 Filer — Ohio</b><br><span style="color:#a16207;">Frozen ranking · shareable forever</span></div>
+        </div>
+        <div class="award-badge" style="background: linear-gradient(135deg, #e0e7ff, #c7d2fe); color:#3730a3;">
+          <span class="medal">🏆</span>
+          <div><b>2024 Rising Filer — Ohio Southern District</b><br><span style="color:#4338ca;">+43% YoY growth</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COL -->
+    <div>
+
+      <!-- GLADE CUSTOMER — Embedded consultation booking -->
+      <div class="booking-card">
+        <span class="glade-tag">Glade customer</span>
+        <h3>Book a free consultation</h3>
+        <div class="chips">
+          <span class="chip">💲 Free</span>
+          <span class="chip">⏱ 20 minutes</span>
+          <span class="chip">📞 Phone / Video</span>
+        </div>
+        <p class="booking-desc">One-on-one with a licensed Ohio bankruptcy attorney. No obligation.</p>
+
+        <div class="mini-cal">
+          <div class="month">April 2026</div>
+          <div class="mini-cal-grid">
+            <span class="hd">Su</span><span class="hd">Mo</span><span class="hd">Tu</span><span class="hd">We</span><span class="hd">Th</span><span class="hd">Fr</span><span class="hd">Sa</span>
+            <span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day selected">17</span><span class="day">18</span>
+            <span class="day available">19</span><span class="day">20</span><span class="day available">21</span><span class="day">22</span><span class="day available">23</span><span class="day">24</span><span class="day">25</span>
+          </div>
+          <div class="slot-row">
+            <div class="slot">1:20 PM</div>
+            <div class="slot" style="background:#1a4759;color:#fff;">1:40 PM</div>
+          </div>
+        </div>
+
+        <button class="btn-primary">Continue booking</button>
+        <div class="routed-via">🔒 Delivered by <b>Glade</b> · Cope Law Offices will receive your booking</div>
+      </div>
+
+      <div class="annotation"><b>Engineering note:</b> above is the Glade booking widget embedded on firm pages for Glade customers. Same UX as the standalone consultation page.</div>
+
+      <!-- NON-GLADE CUSTOMER FALLBACK (illustrative — hidden from real page, shown here for spec) -->
+      <div class="card compare-card" style="margin-top: 24px;">
+        <div class="twopill">
+          <div class="tp">Glade customer view ☝</div>
+          <div class="tp active">Non-customer view ↓</div>
+        </div>
+        <h2 style="margin-top:0;">Contact this firm</h2>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Tell us about your situation — Cope Law Offices will respond within 1 business day.</p>
+        <div class="contact-fallback" style="background:#fff;padding:0;">
+          <input placeholder="Your name">
+          <input placeholder="Email">
+          <input placeholder="Phone (optional)">
+          <textarea placeholder="Briefly describe your situation…"></textarea>
+          <button class="btn-primary" style="margin-top: 10px;">Send message</button>
+          <div class="routed-via" style="margin-top: 10px;">🔒 Delivered by <b>Glade</b> · your info is forwarded to Cope Law Offices with Glade as the intermediary</div>
+        </div>
+        <div class="annotation">Non-Glade-customer firms see this form instead of the booking widget. Upselling to embedded scheduling is a core conversion hook.</div>
+      </div>
+
+      <!-- Share & embed -->
+      <div class="card">
+        <h2>Share / embed</h2>
+        <div class="share-btns">
+          <button class="share-btn">💼 LinkedIn</button>
+          <button class="share-btn">𝕏 X</button>
+          <button class="share-btn">📧 Email signature</button>
+          <button class="share-btn">🔗 Copy link</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:12px;">Embed this ranking on your website:</div>
+        <div class="embed-box">&lt;iframe src="https://glade.ai/embed/firm/cope-law-offices" width="320" height="140"&gt;&lt;/iframe&gt;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer lead-gen (for firms visiting their own page) -->
+  <div class="footer-cta">
+    <h3>Is this your firm?</h3>
+    <p>Claim your page to customize content, add attorneys, embed a consultation scheduler, and receive leads through Glade.</p>
+    <button class="btn-primary" style="width:auto;padding:12px 24px;display:inline-block;">Claim Cope Law Offices</button>
+  </div>
+
+  <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:24px;">
+    Data as of Apr 15, 2026 · Sourced from PACER · <a href="#" style="color:var(--muted);">Data sources</a> · <a href="#" style="color:var(--muted);">Dispute an error</a> · <a href="#" style="color:var(--muted);">Opt out</a>
+  </div>
+</div>
+
+</body>
+</html>

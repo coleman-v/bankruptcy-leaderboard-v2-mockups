@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leaderboard v2 — Mockup</title>
+<style>
+  :root {
+    --bg: #fafaff;
+    --card: #ffffff;
+    --border: #e9e8f2;
+    --text: #1a1433;
+    --muted: #6b6785;
+    --accent-start: #d66aff;
+    --accent-end: #8a6bff;
+    --up: #16a34a;
+    --down: #dc2626;
+    --new: #8a6bff;
+    --chip-bg: #f4f2fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 48px 24px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 28px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 2px rgba(20, 14, 51, 0.04);
+    margin-bottom: 20px;
+  }
+  .pill-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    border-color: transparent;
+  }
+  .pill.ghost { background: transparent; color: var(--muted); }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+  .search-box::before {
+    content: "⌕";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .filter-chip {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-chip b { color: var(--text); font-weight: 600; }
+  .filter-chip .label { color: var(--muted); margin-right: 6px; }
+  .filter-chip .new-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    padding: 12px 12px;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f3f2fa;
+    vertical-align: middle;
+  }
+  tr.firm-row { background: #faf8ff; cursor: pointer; }
+  tr.firm-row:hover { background: #f4f0ff; }
+  tr.attorney-child td { background: #fcfbff; font-size: 13px; color: var(--muted); }
+  tr.attorney-child td:first-child { padding-left: 40px; }
+  .rank {
+    font-weight: 700;
+    font-size: 15px;
+    width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trophy-1 { color: #d4a419; }
+  .trophy-2 { color: #9aa0a9; }
+  .trophy-3 { color: #b0744a; }
+  .change {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .change.up { color: var(--up); background: #e7f7ec; }
+  .change.down { color: var(--down); background: #fdecec; }
+  .change.new { color: #fff; background: linear-gradient(90deg, var(--accent-start), var(--accent-end)); }
+  .name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #4c1d95;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .firm-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .verified {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: #8a6bff;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9px;
+    line-height: 14px;
+    text-align: center;
+    margin-left: 4px;
+    font-weight: 700;
+  }
+  .expand-arrow { color: var(--muted); margin-right: 4px; font-size: 11px; }
+  .share-bar {
+    display: inline-block;
+    width: 60px;
+    height: 6px;
+    border-radius: 3px;
+    background: #eee;
+    overflow: hidden;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .share-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab.active { color: var(--text); border-bottom-color: #8a6bff; }
+  .freshness {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: right;
+  }
+  .banner {
+    background: linear-gradient(90deg, #f4f0ff, #fef4fb);
+    border: 1px solid #e9d5ff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #4c1d95;
+    margin-bottom: 16px;
+  }
+  .legend {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    gap: 14px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .callout {
+    background: #fff9e6;
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #7c4a03;
+    border-radius: 4px;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Top Bankruptcy Filers in the USA</h1>
+
+  <div class="banner">
+    <b>New in v2:</b> historical data, chapter &amp; debtor-type filters, firm groupings (expandable rows), rank movement, market share, search, and rising-filers view.
+  </div>
+
+  <div class="card">
+    <div class="pill-row">
+      <span class="pill active">Month to Date</span>
+      <span class="pill">YTD</span>
+      <span class="pill">2025</span>
+      <span class="pill">2024</span>
+      <span class="pill">Custom range</span>
+      <span class="pill ghost">Last Updated: Apr 15, 2026</span>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">Leaderboard</div>
+      <div class="tab">Rising filers <span style="background:#fef3c7;color:#92400e;font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px;">MoM growth</span></div>
+      <div class="tab">Compare</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input placeholder="Search attorneys or firms by name…">
+      </div>
+      <div class="filter-chip"><span class="label">State:</span><b>Ohio</b></div>
+      <div class="filter-chip"><span class="label">District:</span><b>All</b></div>
+      <div class="filter-chip"><span class="label">Chapter:</span><b>All</b><span class="new-tag">NEW</span></div>
+      <div class="filter-chip"><span class="label">Debtor:</span><b>All</b><span class="new-tag">NEW</span></div>
+    </div>
+
+    <table style="margin-top:18px;">
+      <thead>
+        <tr>
+          <th style="width:60px;">#</th>
+          <th>Filer</th>
+          <th>Primary state</th>
+          <th>Districts</th>
+          <th>Cases</th>
+          <th>Market share</th>
+          <th style="width:70px;">vs. last</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Firm row 1 -->
+        <tr class="firm-row">
+          <td><span class="rank trophy-1">🏆 1</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="expand-arrow">▼</span>
+              <span class="firm-icon">P</span>
+              <span><b>Paolucci &amp; Associates, LLC</b><span class="verified" title="Verified">✓</span><br><span style="font-size:11px;color:var(--muted);">3 attorneys · firm</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td><b>43</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:64%"></span></span>12.3%</td>
+          <td><span class="change up">↑ 2</span></td>
+        </tr>
+        <!-- Attorney children under firm -->
+        <tr class="attorney-child">
+          <td></td>
+          <td style="padding-left:52px !important;"><span class="avatar">DP</span> Dean D. Paolucci</td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td>19</td>
+          <td>5.4%</td>
+          <td></td>
+        </tr>
+        <tr class="attorney-child">
+          <td></td>
+          <td style="padding-left:52px !important;"><span class="avatar">LK</span> Lee R. Kravitz</td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td>18</td>
+          <td>5.1%</td>
+          <td></td>
+        </tr>
+        <tr class="attorney-child">
+          <td></td>
+          <td style="padding-left:52px !important;"><span class="avatar">FD</span> Farrah Dirani</td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td>6</td>
+          <td>1.8%</td>
+          <td></td>
+        </tr>
+
+        <!-- Firm row 2 -->
+        <tr class="firm-row">
+          <td><span class="rank trophy-2">🥈 2</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="expand-arrow">▸</span>
+              <span class="firm-icon" style="background:linear-gradient(135deg,#60a5fa,#6366f1);">K</span>
+              <span><b>Kimbrell Law Group</b><span class="verified">✓</span><br><span style="font-size:11px;color:var(--muted);">2 attorneys · firm</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>2 districts</td>
+          <td><b>31</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:46%"></span></span>8.9%</td>
+          <td><span class="change down">↓ 1</span></td>
+        </tr>
+
+        <!-- Individual attorney row 3 -->
+        <tr>
+          <td><span class="rank trophy-3">🥉 3</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar">RW</span>
+              <span><b>Richard E. West</b><br><span style="font-size:11px;color:var(--muted);">Solo · unclaimed</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Southern District</td>
+          <td><b>15</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:24%"></span></span>4.3%</td>
+          <td><span class="change new">NEW</span></td>
+        </tr>
+
+        <!-- Individual attorney row 4 -->
+        <tr>
+          <td><span class="rank">4</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar">RC</span>
+              <span><b>Russ B. Cope</b><span class="verified">✓</span><br><span style="font-size:11px;color:var(--muted);">Cope Law Offices · claimed</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Southern District</td>
+          <td><b>15</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:24%"></span></span>4.3%</td>
+          <td><span class="change up">↑ 3</span></td>
+        </tr>
+
+        <!-- Individual 5 -->
+        <tr>
+          <td><span class="rank">5</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar">KB</span>
+              <span><b>Keith L. Borders</b><br><span style="font-size:11px;color:var(--muted);">Solo · unclaimed</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td><b>14</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:22%"></span></span>4.0%</td>
+          <td><span class="change down">↓ 2</span></td>
+        </tr>
+
+        <!-- Individual 6 -->
+        <tr>
+          <td><span class="rank">6</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar">MG</span>
+              <span><b>Maurice E. Graham</b><br><span style="font-size:11px;color:var(--muted);">Solo · unclaimed</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td><b>14</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:22%"></span></span>4.0%</td>
+          <td><span class="change up">↑ 1</span></td>
+        </tr>
+
+        <!-- Individual 7 -->
+        <tr>
+          <td><span class="rank">7</span></td>
+          <td>
+            <div class="name-cell">
+              <span class="avatar">PB</span>
+              <span><b>Patti Baumgartner-Novak</b><span class="verified">✓</span><br><span style="font-size:11px;color:var(--muted);">Claimed · solo</span></span>
+            </div>
+          </td>
+          <td>Ohio</td>
+          <td>Ohio Northern District</td>
+          <td><b>14</b></td>
+          <td><span class="share-bar"><span class="share-fill" style="width:22%"></span></span>4.0%</td>
+          <td><span class="change up">↑ 4</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="legend">
+      <span>🏆 = top 3</span>
+      <span>✓ = verified (claimed profile or firm page)</span>
+      <span>↑/↓ = rank change vs. previous period</span>
+    </div>
+
+    <div class="freshness">Data as of Apr 15, 2026 · Sourced from PACER · Trustees and mass filers excluded</div>
+  </div>
+
+  <div class="callout">
+    <b>Expand-row behavior:</b> clicking a firm row reveals its grouped attorneys in place (shown above, row 1). Grouped attorneys never appear at the top level — the firm ranks in aggregate. Unclaimed rows show a "Claim this profile" CTA when opened.
+  </div>
+</div>
+</body>
+</html>

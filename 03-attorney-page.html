@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Richard E. West — Attorney Profile (Unclaimed)</title>
+<style>
+  :root {
+    --bg: #fafaff;
+    --card: #ffffff;
+    --border: #e9e8f2;
+    --text: #1a1433;
+    --muted: #6b6785;
+    --accent-start: #d66aff;
+    --accent-end: #8a6bff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .glade-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .glade-logo {
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+  }
+  .glade-nav a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px; }
+  .crumb { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .crumb a { color: #8a6bff; text-decoration: none; }
+
+  .hero {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .avatar-lg {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+    color: #4c1d95;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+  .hero-info { flex: 1; }
+  .attorney-name { font-size: 26px; font-weight: 700; margin: 0; }
+  .attorney-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .unclaimed-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .rank-box {
+    text-align: right;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #1a1433, #4c1d95);
+    color: #fff;
+    border-radius: 12px;
+    min-width: 160px;
+  }
+  .rank-box .rn {
+    font-size: 36px; font-weight: 800;
+    background: linear-gradient(90deg, #fda4ff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .rank-box .rl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; opacity: 0.85; }
+  .rank-box .rc { font-size: 11px; margin-top: 4px; opacity: 0.7; }
+
+  /* Claim banner */
+  .claim-banner {
+    background: linear-gradient(135deg, #fef4fb, #f4f2fc);
+    border: 1px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .claim-banner .text { flex: 1; }
+  .claim-banner h3 { margin: 0 0 4px; font-size: 15px; }
+  .claim-banner p { margin: 0; font-size: 12px; color: var(--muted); }
+  .btn-claim {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat {
+    padding: 12px;
+    background: #faf8ff;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat .n { font-size: 22px; font-weight: 700; color: #4c1d95; }
+  .stat .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; margin-top: 2px; }
+
+  .chapter-breakdown { margin-top: 14px; }
+  .chap-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 13px; }
+  .chap-row .label { width: 80px; color: var(--muted); font-size: 12px; }
+  .chap-row .bar { flex: 1; height: 8px; background: #f4f2fc; border-radius: 4px; overflow: hidden; }
+  .chap-row .fill { height: 100%; background: linear-gradient(90deg, var(--accent-start), var(--accent-end)); }
+  .chap-row .val { font-size: 12px; font-weight: 600; width: 40px; text-align: right; }
+
+  .trend-chart svg { width: 100%; height: 160px; }
+
+  .district-list { display: flex; flex-direction: column; gap: 8px; }
+  .district-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #faf8ff;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .district-item b { color: #4c1d95; }
+
+  .embed-box {
+    background: #1a1433;
+    color: #d4b4ff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    overflow-x: auto;
+  }
+  .share-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .share-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    background: #faf8ff;
+    border-radius: 8px;
+  }
+  .empty-state b { color: var(--text); }
+
+  .annotation {
+    background: #fff3cd;
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #78350f;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="glade-nav">
+  <span class="glade-logo">glade</span>
+  <div>
+    <a href="#">Leaderboard</a>
+    <a href="#">About</a>
+    <a href="#">For firms</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="crumb"><a href="#">Leaderboard</a> › <a href="#">Ohio</a> › Richard E. West</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar-lg">RW</div>
+    <div class="hero-info">
+      <div>
+        <h1 class="attorney-name">Richard E. West <span class="unclaimed-tag">Unclaimed profile</span></h1>
+      </div>
+      <div class="attorney-meta">Solo practitioner · Ohio · Primary: Ohio Southern District</div>
+      <div class="attorney-meta" style="margin-top: 4px;">Bankruptcy attorney · Tracked by Glade since Jan 2023</div>
+    </div>
+    <div class="rank-box">
+      <div class="rn">#3</div>
+      <div class="rl">Ohio Filers</div>
+      <div class="rc">MTD · April 2026</div>
+    </div>
+  </div>
+
+  <!-- Claim banner -->
+  <div class="claim-banner">
+    <div class="text">
+      <h3>Is this you? Claim your profile on Glade.</h3>
+      <p>Verified via PACER email, protected by 2-factor auth. Once claimed, you control your bio, photo, practice focus, links, and enable Glade-delivered consumer leads.</p>
+    </div>
+    <button class="btn-claim">Claim this profile</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT -->
+    <div>
+      <!-- Stats -->
+      <div class="card">
+        <h2>Filing stats</h2>
+        <div class="stat-row">
+          <div class="stat"><div class="n">15</div><div class="l">MTD</div></div>
+          <div class="stat"><div class="n">52</div><div class="l">YTD</div></div>
+          <div class="stat"><div class="n">218</div><div class="l">All-time</div></div>
+        </div>
+        <div class="chapter-breakdown">
+          <div style="font-size:12px;color:var(--muted);margin:14px 0 8px;">Chapter breakdown (YTD)</div>
+          <div class="chap-row"><span class="label">Ch 7</span><span class="bar"><span class="fill" style="width:30%"></span></span><span class="val">30%</span></div>
+          <div class="chap-row"><span class="label">Ch 13</span><span class="bar"><span class="fill" style="width:60%"></span></span><span class="val">60%</span></div>
+          <div class="chap-row"><span class="label">Ch 11</span><span class="bar"><span class="fill" style="width:7%"></span></span><span class="val">7%</span></div>
+          <div class="chap-row"><span class="label">Sub V</span><span class="bar"><span class="fill" style="width:3%"></span></span><span class="val">3%</span></div>
+        </div>
+      </div>
+
+      <!-- Trend chart -->
+      <div class="card">
+        <h2>Case volume over time</h2>
+        <div class="trend-chart">
+          <svg viewBox="0 0 400 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#8a6bff" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#8a6bff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- grid -->
+            <line x1="0" y1="40" x2="400" y2="40" stroke="#f0eefa" stroke-width="1"/>
+            <line x1="0" y1="80" x2="400" y2="80" stroke="#f0eefa" stroke-width="1"/>
+            <line x1="0" y1="120" x2="400" y2="120" stroke="#f0eefa" stroke-width="1"/>
+            <!-- area -->
+            <path d="M 0 120 L 33 110 L 66 100 L 100 115 L 133 95 L 166 90 L 200 85 L 233 75 L 266 70 L 300 60 L 333 55 L 366 40 L 400 35 L 400 160 L 0 160 Z" fill="url(#g2)"/>
+            <!-- line -->
+            <path d="M 0 120 L 33 110 L 66 100 L 100 115 L 133 95 L 166 90 L 200 85 L 233 75 L 266 70 L 300 60 L 333 55 L 366 40 L 400 35" fill="none" stroke="#8a6bff" stroke-width="2.5"/>
+            <!-- points -->
+            <circle cx="400" cy="35" r="4" fill="#8a6bff"/>
+            <circle cx="400" cy="35" r="8" fill="#8a6bff" opacity="0.2"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+            <span>May '25</span><span>Aug '25</span><span>Nov '25</span><span>Feb '26</span><span>Apr '26</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geographic footprint -->
+      <div class="card">
+        <h2>District footprint</h2>
+        <div class="district-list">
+          <div class="district-item">
+            <span>Ohio Southern District</span>
+            <span><b>45</b> cases YTD</span>
+          </div>
+          <div class="district-item">
+            <span>Ohio Northern District</span>
+            <span><b>7</b> cases YTD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Firm (empty/grouped state) -->
+      <div class="card">
+        <h2>Firm affiliation</h2>
+        <div class="empty-state">
+          <b>Not affiliated with a firm yet.</b><br>
+          Claimed attorneys can join or create a firm to group rankings.
+        </div>
+        <div class="annotation"><b>Engineering note:</b> when an attorney is added to a firm, this profile shows the firm name and links to the firm page. The attorney disappears from the individual leaderboard (firm ranks in aggregate).</div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+
+      <!-- Rank context -->
+      <div class="card">
+        <h2>Ranking context</h2>
+        <div style="font-size:13px;line-height:1.7;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Ohio (MTD)</span><b>#3</b></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Ohio Southern Dist.</span><b>#1</b></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Ch 13, Ohio (YTD)</span><b>#7</b></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">USA (YTD)</span><b>#312</b></div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:10px 0;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Rank change (MTD)</span><span style="color:#16a34a;font-weight:600;">↑ NEW to top 10</span></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Market share</span><b>4.3%</b></div>
+        </div>
+      </div>
+
+      <!-- Awards -->
+      <div class="card">
+        <h2>Year-end awards</h2>
+        <div style="padding:10px;background:linear-gradient(135deg, #fef3c7, #fde68a);border-radius:10px;font-size:12px;color:#78350f;">
+          🏅 <b>2025 Top 10 Ohio Southern District Filer</b><br>
+          <span style="color:#a16207;">Frozen · shareable forever</span>
+        </div>
+      </div>
+
+      <!-- Share & embed -->
+      <div class="card">
+        <h2>Share</h2>
+        <div class="share-btns">
+          <button class="share-btn">💼 LinkedIn</button>
+          <button class="share-btn">𝕏 X</button>
+          <button class="share-btn">📧 Email signature</button>
+          <button class="share-btn">🔗 Copy link</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:12px;">Embed badge:</div>
+        <div class="embed-box">&lt;iframe src="https://glade.ai/embed/attorney/richard-e-west"&gt;&lt;/iframe&gt;</div>
+        <div class="annotation">Badges are available only to claimed profiles. Unclaimed attorneys must claim before embedding.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;">
+    Data as of Apr 15, 2026 · Sourced from PACER · <a href="#" style="color:var(--muted);">Data sources</a> · <a href="#" style="color:var(--muted);">Dispute an error</a> · <a href="#" style="color:var(--muted);">Opt out</a>
+  </div>
+</div>
+
+</body>
+</html>
